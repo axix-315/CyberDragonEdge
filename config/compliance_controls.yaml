@@ -1,0 +1,20 @@
+controls:
+  - id: CD-AUD-001
+    title: Startup and shutdown lifecycle is auditable
+    required_actions:
+      - startup
+      - shutdown
+    minimum_events: 2
+
+  - id: CD-OPS-002
+    title: Capture and dashboard service operations are auditable
+    required_actions:
+      - capture_started
+      - dashboard_started
+    minimum_events: 2
+
+  - id: CD-TRN-003
+    title: Transport activation is auditable when configured
+    required_actions:
+      - transport_enabled
+    minimum_events: 1

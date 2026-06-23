@@ -1,0 +1,96 @@
+# Axix OT Digital Twin Lab – same PC
+# PLC (OpenPLC) + SCADA (FUXA) + Attacker (Kali) + Edge (passive monitor)
+# All on custom bridge network.
+
+networks:
+  ot_network:
+    driver: bridge
+
+services:
+  # Modbus TCP server (PLC simulator). Uses in-repo image; thiagoralves/openplc_v3 is unavailable.
+  openplc:
+    build:
+      context: ./plc
+      dockerfile: Dockerfile
+    image: axix-ot-lab-plc
+    container_name: openplc
+    ports:
+      - "5020:502"
+    networks:
+      - ot_network
+    restart: unless-stopped
+
+  fuxa:
+    image: frangoteam/fuxa
+    container_name: fuxa
+    ports:
+      - "1881:1881"
+    networks:
+      - ot_network
+    restart: unless-stopped
+
+  kali:
+    image: kalilinux/kali-rolling
+    container_name: kali
+    tty: true
+    networks:
+      - ot_network
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: ot-lab-postgres
+    environment:
+      POSTGRES_DB: cyberdragon_edge
+      POSTGRES_USER: edge
+      POSTGRES_PASSWORD: ${EDGE_PG_PASSWORD:-edge_secret}
+    networks:
+      - ot_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U edge -d cyberdragon_edge"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  axix_edge:
+    build:
+      context: ..
+      dockerfile: axix-ot-lab/axix_edge/Dockerfile
+    image: axix-edge-ot-lab
+    container_name: axix_edge
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - ../deploy/certs:/app/certs:ro
+    environment:
+      EDGE_CAPTURE_INTERFACE: eth0
+      EDGE_DASHBOARD_HOST: "0.0.0.0"
+      EDGE_DASHBOARD_PORT: "8000"
+      EDGE_DATABASE_URL: "postgresql://edge:${EDGE_PG_PASSWORD:-edge_secret}@postgres:5432/cyberdragon_edge"
+      EDGE_OUI_FILE: /app/data/oui.txt
+      EDGE_TRANSPORT_ENABLED: "true"
+      EDGE_TRANSPORT_URL: "http://host.docker.internal:18088/edge/ingest"
+      EDGE_TRANSPORT_HMAC_SECRET: "edge-shared-secret"
+      EDGE_TRANSPORT_MAX_RETRIES: "3"
+      EDGE_BATCH_INTERVAL_SEC: "10"
+      EDGE_BATCH_MAX_SIZE: "50"
+      EDGE_TENANT_ID: "tenant-demo"
+      EDGE_OFFLINE_BUFFER_DB: "/app/data/offline_buffer.db"
+      EDGE_AUDIT_LOG: /app/logs/audit.jsonl
+      # mTLS optional for http:// Core ingest; paths optional when unset
+      EDGE_CLIENT_CERT_PATH: ""
+      EDGE_CLIENT_KEY_PATH: ""
+      EDGE_CA_PATH: ""
+      
+    ports:
+      - "8001:8000"   # host 8001 to avoid conflict with host port 8000
+    networks:
+      - ot_network
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+

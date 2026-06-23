@@ -1,0 +1,58 @@
+rules:
+  - id: MODBUS_WRITE_TO_PLC
+    severity: HIGH
+    reason: Modbus WRITE observed targeting PLC destination.
+    tags: [ics, modbus, write, high_value_pack, tuned_v1]
+    condition:
+      protocol: MODBUS
+      operation: WRITE
+      dst_role: PLC
+  - id: MODBUS_WRITE_FROM_IT_CORP
+    severity: CRITICAL
+    reason: Modbus WRITE observed from IT_CORP zone; investigate possible unauthorized control path.
+    tags: [ics, modbus, write, zone, high_value_pack, tuned_v1]
+    condition:
+      protocol: MODBUS
+      operation: WRITE
+      src_zone: IT_CORP
+  - id: MODBUS_BLOCKED_CROSS_ZONE
+    severity: MEDIUM
+    reason: Modbus traffic matched blocked zone policy (lower-priority protocol-specific companion to zone blocked-flow alerts).
+    tags: [ics, modbus, zone, policy, high_value_pack, tuned_v1]
+    condition:
+      protocol: MODBUS
+      blocked_flow: true
+  - id: MODBUS_IOT_TO_OT_CORE
+    severity: CRITICAL
+    reason: Modbus communication observed from IOT zone to OT_CORE.
+    tags: [ics, modbus, lateral_movement, high_value_pack, tuned_v2]
+    condition:
+      protocol: MODBUS
+      src_zone: IOT
+      dst_zone: OT_CORE
+  - id: MODBUS_WRITE_OT_DMZ_TO_OT_CORE
+    severity: CRITICAL
+    reason: Modbus WRITE from OT_DMZ to OT_CORE observed; validate engineering/maintenance authorization.
+    tags: [ics, modbus, write, lateral_movement, high_value_pack, tuned_v3]
+    condition:
+      protocol: MODBUS
+      operation: WRITE
+      src_zone: OT_DMZ
+      dst_zone: OT_CORE
+  - id: MODBUS_IT_TO_OT_DMZ
+    severity: HIGH
+    reason: Modbus communication from IT_CORP to OT_DMZ observed; verify jump-host segmentation policy.
+    tags: [ics, modbus, zone, suspicious_pack, tuned_v4]
+    condition:
+      protocol: MODBUS
+      src_zone: IT_CORP
+      dst_zone: OT_DMZ
+  - id: MODBUS_WRITE_IOT_TO_OT_CORE
+    severity: CRITICAL
+    reason: Modbus WRITE from IOT to OT_CORE detected; highly suspicious control-path attempt.
+    tags: [ics, modbus, write, suspicious_pack, tuned_v4]
+    condition:
+      protocol: MODBUS
+      operation: WRITE
+      src_zone: IOT
+      dst_zone: OT_CORE

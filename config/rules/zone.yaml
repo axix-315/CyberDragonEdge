@@ -1,0 +1,15 @@
+rules:
+  - id: CROSS_ZONE_IT_TO_OT_CORE
+    severity: CRITICAL
+    reason: Blocked direct IT_CORP to OT_CORE communication observed.
+    tags: [zone, lateral_movement, high_value_pack, tuned_v1]
+    condition:
+      src_zone: IT_CORP
+      dst_zone: OT_CORE
+      blocked_flow: true
+  - id: ANY_BLOCKED_ZONE_FLOW
+    severity: LOW
+    reason: Communication matched a blocked zone policy path (broad catch-all for visibility and triage).
+    tags: [zone, policy, catch_all, high_value_pack, tuned_v1]
+    condition:
+      blocked_flow: true

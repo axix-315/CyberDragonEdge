@@ -1,0 +1,15 @@
+confidence:
+  base_min: 0.10
+  base_max: 0.99
+  zone_violation_boost: 0.05
+  tagged_risk_boost: 0.03
+  critical_asset_boost: 0.04
+  boosted_tags: [lateral_movement, write, policy]
+
+severity:
+  zone_violation_floor: HIGH
+  confidence_promote_threshold: 0.95
+  confidence_demote_threshold: 0.50
+  criticality_escalation:
+    MEDIUM: HIGH
+    HIGH: CRITICAL

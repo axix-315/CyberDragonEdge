@@ -1,0 +1,20 @@
+# CyberDragon Edge — example configuration
+# Copy to config/config.yaml and set EDGE_CONFIG_YAML=config/config.yaml in .env
+
+transport:
+  # Core ingest URL (HTTPS requires mTLS client cert + key)
+  url: https://core.example.com/v1/ingest
+  client_cert: /etc/cyberdragon/certs/edge-client.crt
+  client_key: /etc/cyberdragon/certs/edge-client.key
+  ca_cert: /etc/cyberdragon/certs/ca.crt
+  tenant_id: tenant-demo
+  edge_id: edge-node-01
+  batch_interval_sec: 60
+  batch_max_size: 100
+  max_retries: 3
+  offline_buffer_db: data/offline_buffer.db
+  offline_buffer_max_events: 5000
+  # Optional HMAC signing (must match Core ingest secret)
+  # hmac_secret: change-me-long-random-secret
+  # Optional TLS pin (SHA256 hex of server leaf cert)
+  # pinned_server_cert_sha256: abcd...

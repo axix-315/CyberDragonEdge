@@ -1,0 +1,16 @@
+-- Asset intelligence enrichment fields.
+
+ALTER TABLE assets
+    ADD COLUMN IF NOT EXISTS inferred_role TEXT NOT NULL DEFAULT 'UNKNOWN';
+
+ALTER TABLE assets
+    ADD COLUMN IF NOT EXISTS criticality TEXT NOT NULL DEFAULT 'LOW';
+
+ALTER TABLE assets
+    ADD COLUMN IF NOT EXISTS model_hint TEXT;
+
+ALTER TABLE assets
+    ADD COLUMN IF NOT EXISTS firmware_hint TEXT;
+
+ALTER TABLE assets
+    ADD COLUMN IF NOT EXISTS role_confidence DOUBLE PRECISION NOT NULL DEFAULT 0.0;

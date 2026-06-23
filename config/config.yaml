@@ -1,0 +1,9 @@
+# Local dev — Core ingest on host port 18088 (cd-core-ingest)
+transport:
+  url: http://localhost:18088/edge/ingest
+  client_cert:
+  client_key:
+  tenant_id: tenant-demo
+  edge_id: edge-dev-local
+  batch_interval_sec: 60
+  batch_max_size: 100

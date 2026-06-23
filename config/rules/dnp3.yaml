@@ -1,0 +1,40 @@
+rules:
+  - id: DNP3_BLOCKED_CROSS_ZONE
+    severity: MEDIUM
+    reason: DNP3 traffic matched blocked zone policy (protocol-context companion to blocked-flow zone alerts).
+    tags: [ics, dnp3, zone, policy, high_value_pack, tuned_v1]
+    condition:
+      protocol: DNP3
+      blocked_flow: true
+  - id: DNP3_IT_TO_OT_CORE
+    severity: CRITICAL
+    reason: DNP3 communication observed from IT_CORP to OT_CORE.
+    tags: [ics, dnp3, lateral_movement, high_value_pack, tuned_v1]
+    condition:
+      protocol: DNP3
+      src_zone: IT_CORP
+      dst_zone: OT_CORE
+  - id: DNP3_IOT_TO_OT_CORE
+    severity: CRITICAL
+    reason: DNP3 communication observed from IOT to OT_CORE.
+    tags: [ics, dnp3, lateral_movement, high_value_pack, tuned_v2]
+    condition:
+      protocol: DNP3
+      src_zone: IOT
+      dst_zone: OT_CORE
+  - id: DNP3_BLOCKED_TO_OT_CORE_TUNED
+    severity: HIGH
+    reason: Blocked DNP3 flow targeting OT_CORE; elevated protocol policy event.
+    tags: [ics, dnp3, policy, high_value_pack, tuned_v3]
+    condition:
+      protocol: DNP3
+      blocked_flow: true
+      dst_zone: OT_CORE
+  - id: DNP3_OT_DMZ_TO_OT_CORE
+    severity: HIGH
+    reason: DNP3 communication from OT_DMZ to OT_CORE observed; review brokered path policy.
+    tags: [ics, dnp3, zone, suspicious_pack, tuned_v4]
+    condition:
+      protocol: DNP3
+      src_zone: OT_DMZ
+      dst_zone: OT_CORE

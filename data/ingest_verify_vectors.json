@@ -1,0 +1,38 @@
+[
+  {
+    "name": "ok_signed_batch",
+    "timestamp": 1700000000,
+    "body": {"count": 1, "events": []},
+    "expected": {"ok": true, "reason": "ok"}
+  },
+  {
+    "name": "missing_headers",
+    "timestamp": null,
+    "body": {"count": 1, "events": []},
+    "expected": {"ok": false, "reason": "missing_signature_headers"}
+  },
+  {
+    "name": "timestamp_skew",
+    "timestamp": 1700000000,
+    "body": {"count": 1, "events": []},
+    "expected": {"ok": false, "reason": "timestamp_skew_exceeded"}
+  },
+  {
+    "name": "invalid_signature_header",
+    "timestamp": 1700000000,
+    "body": {"count": 1, "events": []},
+    "expected": {"ok": false, "reason": "invalid_signature_header"}
+  },
+  {
+    "name": "signature_mismatch",
+    "timestamp": 1700000000,
+    "body": {"count": 1, "events": [{"tampered": true}]},
+    "expected": {"ok": false, "reason": "signature_mismatch"}
+  },
+  {
+    "name": "replay_detected",
+    "timestamp": 1700000000,
+    "body": {"count": 1, "events": []},
+    "expected": {"ok": false, "reason": "replay_detected"}
+  }
+]

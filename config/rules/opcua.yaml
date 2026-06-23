@@ -1,0 +1,39 @@
+rules:
+  - id: OPCUA_BLOCKED_CROSS_ZONE
+    severity: MEDIUM
+    reason: OPC-UA traffic matched blocked zone policy (protocol-context companion to blocked-flow zone alerts).
+    tags: [ics, opcua, zone, policy, high_value_pack, tuned_v1]
+    condition:
+      protocol: OPCUA
+      blocked_flow: true
+  - id: OPCUA_IT_TO_OT_CORE
+    severity: CRITICAL
+    reason: OPC-UA communication observed from IT_CORP to OT_CORE.
+    tags: [ics, opcua, lateral_movement, high_value_pack, tuned_v1]
+    condition:
+      protocol: OPCUA
+      src_zone: IT_CORP
+      dst_zone: OT_CORE
+  - id: OPCUA_BLOCKED_FLOW_TUNED
+    severity: HIGH
+    reason: OPC-UA blocked cross-zone flow observed (tuned high-priority protocol policy event).
+    tags: [ics, opcua, policy, high_value_pack, tuned_v2]
+    condition:
+      protocol: OPCUA
+      blocked_flow: true
+  - id: OPCUA_IOT_TO_OT_CORE
+    severity: HIGH
+    reason: OPC-UA communication observed from IOT to OT_CORE.
+    tags: [ics, opcua, lateral_movement, high_value_pack, tuned_v3]
+    condition:
+      protocol: OPCUA
+      src_zone: IOT
+      dst_zone: OT_CORE
+  - id: OPCUA_IT_TO_OT_DMZ
+    severity: HIGH
+    reason: OPC-UA communication from IT_CORP to OT_DMZ detected; verify sanctioned integration path.
+    tags: [ics, opcua, zone, suspicious_pack, tuned_v4]
+    condition:
+      protocol: OPCUA
+      src_zone: IT_CORP
+      dst_zone: OT_DMZ

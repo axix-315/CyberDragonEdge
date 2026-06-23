@@ -1,0 +1,42 @@
+defaults:
+  min_labeled: 5
+  min_tp_precision: 0.75
+  max_fp_rate: 0.25
+  min_avg_confidence_tp: 0.70
+  min_high_or_critical_rate: 0.35
+
+rules:
+  MODBUS_WRITE_TO_PLC:
+    min_labeled: 5
+    min_tp_precision: 0.85
+    max_fp_rate: 0.15
+    min_avg_confidence_tp: 0.80
+    min_high_or_critical_rate: 0.80
+
+  HIGH_POLLING_RATE_ANOMALY:
+    min_labeled: 3
+    min_tp_precision: 0.70
+    max_fp_rate: 0.25
+    min_avg_confidence_tp: 0.60
+    min_high_or_critical_rate: 0.0
+
+  CROSS_ZONE_IT_TO_OT_CORE:
+    min_labeled: 3
+    min_tp_precision: 0.90
+    max_fp_rate: 0.10
+    min_avg_confidence_tp: 0.85
+    min_high_or_critical_rate: 0.95
+
+  DNP3_IT_TO_OT_CORE:
+    min_labeled: 3
+    min_tp_precision: 0.85
+    max_fp_rate: 0.15
+    min_avg_confidence_tp: 0.80
+    min_high_or_critical_rate: 0.90
+
+  OPCUA_IT_TO_OT_CORE:
+    min_labeled: 3
+    min_tp_precision: 0.85
+    max_fp_rate: 0.15
+    min_avg_confidence_tp: 0.80
+    min_high_or_critical_rate: 0.90

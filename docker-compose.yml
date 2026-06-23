@@ -1,0 +1,25 @@
+# CyberDragon Edge Collector – PostgreSQL for local/dev
+# Usage: docker compose up -d postgres
+# Then set EDGE_DATABASE_URL (see .env.example) and run the edge app.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cyberdragon-postgres
+    environment:
+      POSTGRES_DB: cyberdragon_edge
+      POSTGRES_USER: edge
+      POSTGRES_PASSWORD: ${EDGE_PG_PASSWORD:-edge_secret}
+    # Host 5433 to avoid conflict with system PostgreSQL on 5432
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U edge -d cyberdragon_edge"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

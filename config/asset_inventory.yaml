@@ -1,0 +1,22 @@
+assets:
+  - ip: 172.21.0.10
+    role: PLC
+    criticality: CRITICAL
+    model_hint: SCHNEIDER_M340
+    firmware_hint: FW-3.2.1
+    role_confidence: 0.99
+    approved: true
+    approval_ticket: OT-INV-2026-001
+    approved_by: ot-security-architect
+    approved_at: "2026-04-10T00:00:00Z"
+    review_due_at: "2027-04-10T00:00:00Z"
+  - ip: 172.21.1.20
+    role: SCADA
+    criticality: HIGH
+    model_hint: WINCC_SERVER
+    role_confidence: 0.95
+    approved: true
+    approval_ticket: OT-INV-2026-002
+    approved_by: soc-lead
+    approved_at: "2026-04-10T00:00:00Z"
+    review_due_at: "2027-04-10T00:00:00Z"

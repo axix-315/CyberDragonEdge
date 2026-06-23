@@ -1,0 +1,24 @@
+CyberDragon End-to-End Pipeline Test
+============================================================
+Core: http://localhost:18100
+Edge ingest: http://localhost:18088/edge/ingest
+Tenant: tenant-demo
+============================================================
+
+============================================================
+FINAL REPORT
+============================================================
+  ✓ S1: OT Baseline: PASS (1701ms) — baseline learned; no high alerts; asset visible in Core
+  ✓ S2: Modbus Scan: PASS (1811ms) — edge anomaly fired (severity=HIGH); Core incident observed; MTTD=0.00s
+  ✓ S3: Setpoint Write: PASS (196ms) — write detected; incident present; tenant risk_score=n/a
+  ✓ S4: IT Lateral Movement: PASS (30262ms) — cross-domain correlation detected = YES/UNKNOWN (graph service optional)
+  ✓ S5: DNP3 Injection: PASS (209ms) — DNP3 abuse incident observed
+  ✓ S6: IIoT MQTT: PASS (215ms) — MQTT event normalized; incident/alert observed
+  ✓ S7: Kill Chain: PASS (18234ms) — Events injected: 7/7; MTTD: 18.2s (target: <60s); Incident confidence: 1.000; Evidence vault: ok; Risk score: 0.0
+  ✓ S8: Idempotency: PASS (1075ms) — first accepted; repeats counted as duplicates (4/4)
+
+8/8 scenarios passed
+
+✓ ALL PASS — CyberDragon pipeline is end-to-end verified
+.
+1 passed in 54.05s

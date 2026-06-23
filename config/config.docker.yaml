@@ -1,0 +1,6 @@
+transport:
+  url: http://cd-core-ingest:8080/edge/ingest
+  tenant_id: tenant-edge-sim
+  edge_id: edge-plant-01
+  batch_interval_sec: 30
+  batch_max_size: 3

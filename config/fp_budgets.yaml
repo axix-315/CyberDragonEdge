@@ -1,0 +1,18 @@
+default_max_fp_rate: 0.25
+default_max_alerts_per_hour: 240
+families:
+  MODBUS:
+    max_fp_rate: 0.15
+    max_alerts_per_hour: 180
+  DNP3:
+    max_fp_rate: 0.15
+    max_alerts_per_hour: 150
+  OPCUA:
+    max_fp_rate: 0.20
+    max_alerts_per_hour: 180
+  CROSS:
+    max_fp_rate: 0.10
+    max_alerts_per_hour: 120
+  ANY:
+    max_fp_rate: 0.30
+    max_alerts_per_hour: 300

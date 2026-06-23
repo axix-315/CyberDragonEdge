@@ -1,0 +1,41 @@
+%% CyberDragon Edge Collector — CISO logical architecture (L1–L10)
+%% Export: https://mermaid.live — paste this file → Export PNG/SVG
+%% Or: npx @mermaid-js/mermaid-cli -i EDGE_COLLECTOR_L1_L10_ARCHITECTURE.mmd -o architecture.svg
+
+flowchart TB
+  subgraph Purdue_and_Convergence["Trust boundaries: OT / DMZ / IT / IIoT (Purdue-style)"]
+    IT["IT / Corporate\n(Users, ERP, SOC tools)"]
+    DMZ["DMZ / Data diodes / Jump hosts"]
+    OT["OT / Plant\n(PLC / RTU / SCADA / HMI)"]
+    IIoT["IIoT / Edge compute\n(Gateways, sensors, cloud brokers)"]
+  end
+
+  subgraph Edge["CyberDragon Edge Collector"]
+    L1["L1 Capture\nPassive libpcap / Scapy\nPort-filtered ingest"]
+    L2["L2 Protocol intelligence\nDeep: Modbus / DNP3 / OPC-UA\n+ IT/IIoT metadata parsers when enabled\n+ expansion port signatures"]
+    L3["L3 Session engine\nFlow aggregation + persistence"]
+    L4["L4 Asset intelligence\nFingerprinting + role / criticality\n+ governed inventory overrides"]
+    L5["L5 Zone and trust mapping\nCIDR zones + policy decisions"]
+    L6["L6 Detection rules\nYAML packs + hot reload"]
+    L7["L7 Behavior engine\nEWMA baselines + anomalies"]
+    L8["L8 Event normalization\nSecurityEvent + evidence"]
+    L9["L9 Severity scoring\nProfile-driven scoring.yaml"]
+    L10["L10 Secure telemetry\nmTLS batching + HMAC + TLS pin + offline replay"]
+    UI["Dashboard / APIs\nHealth, assets, sessions, security events,\nops console, analytics"]
+    AUD["Audit / compliance\nAppend-only audit + hash chain\nCompliance mapping export"]
+  end
+
+  subgraph Core["Central platform (conceptual)"]
+    CORE["Core ingest + correlation\n(SIEM / SOAR — product-specific)"]
+  end
+
+  IT --> L1
+  DMZ --> L1
+  OT --> L1
+  IIoT --> L1
+
+  L1 --> L2 --> L3 --> L4 --> L5 --> L6 --> L7 --> L8 --> L9
+  L9 --> UI
+  L9 --> L10 --> CORE
+  L8 --> AUD
+  L3 --> UI

@@ -1,0 +1,66 @@
+{
+  "action_counts": {
+    "asset_firmware_delta": 7,
+    "asset_model_delta": 7,
+    "capture_profile": 1,
+    "capture_started": 82,
+    "dashboard_started": 79,
+    "shutdown": 166,
+    "startup": 88
+  },
+  "audit_log_path": "logs/audit.jsonl",
+  "controls": [
+    {
+      "id": "CD-AUD-001",
+      "matched_actions": {
+        "shutdown": 166,
+        "startup": 88
+      },
+      "minimum_events": 2,
+      "passed": true,
+      "required_actions": [
+        "startup",
+        "shutdown"
+      ],
+      "title": "Startup and shutdown lifecycle is auditable"
+    },
+    {
+      "id": "CD-OPS-002",
+      "matched_actions": {
+        "capture_started": 82,
+        "dashboard_started": 79
+      },
+      "minimum_events": 2,
+      "passed": true,
+      "required_actions": [
+        "capture_started",
+        "dashboard_started"
+      ],
+      "title": "Capture and dashboard service operations are auditable"
+    },
+    {
+      "id": "CD-TRN-003",
+      "matched_actions": {
+        "transport_enabled": 0
+      },
+      "minimum_events": 1,
+      "passed": false,
+      "required_actions": [
+        "transport_enabled"
+      ],
+      "title": "Transport activation is auditable when configured"
+    }
+  ],
+  "controls_path": "config/compliance_controls.yaml",
+  "controls_summary": {
+    "failed_controls": 1,
+    "passed_controls": 2,
+    "total_controls": 3
+  },
+  "hash_chain": {
+    "chained_lines": 4,
+    "failures": [],
+    "total_lines": 430,
+    "valid": true
+  }
+}
